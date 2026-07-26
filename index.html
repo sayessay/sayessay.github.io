@@ -2,67 +2,248 @@
 <html lang="ko">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Pair Theme Color</title>
 
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PAIR PALETTE</title>
+
+    <!-- Pretendard -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-<h1>Pair Theme Color</h1>
+    <main class="wrapper">
 
-<div class="character">
+        <h1 class="title">
+            PAIR PALETTE
+        </h1>
 
-    <h2>A Character</h2>
+        <p class="subtitle">
+            Create a shared color palette for your favorite pair.
+        </p>
 
-    <input
-        id="nameA"
-        type="text"
-        placeholder="Character Name">
+        <!-- ===================== -->
+        <!-- TOP -->
+        <!-- ===================== -->
 
-    <input
-        id="colorA"
-        type="color"
-        value="#A15C43">
+        <section class="top-section">
 
-    <span id="hexA">#A15C43</span>
+            <!-- A CARD -->
 
-</div>
+            <article class="palette-card">
+
+                <input
+                    class="name-input"
+                    id="nameA"
+                    type="text"
+                    maxlength="30"
+                    placeholder="A">
+
+                <label
+                    class="image-box"
+                    for="imageA">
+
+                    <input
+                        id="imageA"
+                        type="file"
+                        accept="image/*"
+                        hidden>
+
+                    <img
+                        id="previewA"
+                        class="preview-image">
+
+                    <span class="upload-text">
+
+                        +
+
+                    </span>
+
+                </label>
+
+                <div class="footer">
+
+                    <span
+                        id="hexA"
+                        class="hex-code">
+
+                        #FFFFFF
+
+                    </span>
+
+                    <button
+                        id="pickerA"
+                        class="picker-button">
+
+                        🎨
+
+                    </button>
+
+                    <input
+                        id="colorA"
+                        type="color"
+                        value="#ffffff"
+                        hidden>
+
+                </div>
+
+            </article>
 
 
-<div class="character">
 
-    <h2>B Character</h2>
+            <!-- B CARD -->
 
-    <input
-        id="nameB"
-        type="text"
-        placeholder="Character Name">
+            <article class="palette-card">
 
-    <input
-        id="colorB"
-        type="color"
-        value="#4E6272">
+                <input
+                    class="name-input"
+                    id="nameB"
+                    type="text"
+                    maxlength="30"
+                    placeholder="B">
 
-    <span id="hexB">#4E6272</span>
+                <label
+                    class="image-box"
+                    for="imageB">
 
-</div>
+                    <input
+                        id="imageB"
+                        type="file"
+                        accept="image/*"
+                        hidden>
 
-<hr>
+                    <img
+                        id="previewB"
+                        class="preview-image">
 
-<h2>Pair</h2>
+                    <span class="upload-text">
 
-<input
-    id="pairName"
-    type="text"
-    placeholder="Pair Name">
+                        +
 
-<div id="pairColor"></div>
+                    </span>
 
-<p id="pairHex"></p>
+                </label>
 
-<script src="script.js"></script>
+                <div class="footer">
+
+                    <span
+                        id="hexB"
+                        class="hex-code">
+
+                        #FFFFFF
+
+                    </span>
+
+                    <button
+                        id="pickerB"
+                        class="picker-button">
+
+                        🎨
+
+                    </button>
+
+                    <input
+                        id="colorB"
+                        type="color"
+                        value="#ffffff"
+                        hidden>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ===================== -->
+        <!-- PAIR -->
+        <!-- ===================== -->
+
+        <section class="pair-section">
+
+            <article class="pair-card">
+
+                <input
+                    class="name-input"
+                    id="pairName"
+                    type="text"
+                    maxlength="40"
+                    placeholder="PAIR">
+
+                <label
+                    class="image-box pair-image"
+                    for="pairImage">
+
+                    <input
+                        id="pairImage"
+                        type="file"
+                        accept="image/*"
+                        hidden>
+
+                    <img
+                        id="pairPreview"
+                        class="preview-image">
+
+                    <span class="upload-text">
+
+                        +
+
+                    </span>
+
+                </label>
+
+                <div
+                    class="footer pair-footer"
+                    id="pairFooter">
+
+                    <span
+                        id="pairHex"
+                        class="hex-code">
+
+                        #FFFFFF
+
+                    </span>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ===================== -->
+        <!-- 저장 -->
+        <!-- ===================== -->
+
+        <div class="button-area">
+
+            <button
+                id="saveButton">
+
+                Save as PNG
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>
