@@ -1,37 +1,399 @@
-const colorA=document.getElementById("colorA");
-const colorB=document.getElementById("colorB");
+/* ===========================
+   RESET
+=========================== */
 
-function mix(){
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    const a=colorA.value;
-    const b=colorB.value;
+:root{
 
-    document.getElementById("hexA").textContent=a;
-    document.getElementById("hexB").textContent=b;
-
-    const mixed=mixColor(a,b);
-
-    document.getElementById("pairColor").style.backgroundColor=mixed;
-    document.getElementById("pairHex").textContent=mixed;
+    --bg:#F7F5F1;
+    --card:#FFFFFF;
+    --line:#DDD7CF;
+    --text:#262626;
+    --sub:#8E8E8E;
 
 }
 
-function mixColor(c1,c2){
+body{
 
-    let r=Math.floor((parseInt(c1.substr(1,2),16)+parseInt(c2.substr(1,2),16))/2);
+    background:var(--bg);
 
-    let g=Math.floor((parseInt(c1.substr(3,2),16)+parseInt(c2.substr(3,2),16))/2);
+    font-family:"Pretendard",sans-serif;
 
-    let b=Math.floor((parseInt(c1.substr(5,2),16)+parseInt(c2.substr(5,2),16))/2);
+    color:var(--text);
 
-    return "#" +
-        r.toString(16).padStart(2,"0") +
-        g.toString(16).padStart(2,"0") +
-        b.toString(16).padStart(2,"0");
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:70px 30px;
 
 }
 
-colorA.addEventListener("input",mix);
-colorB.addEventListener("input",mix);
 
-mix();
+/* ===========================
+   WRAPPER
+=========================== */
+
+.wrapper{
+
+    width:100%;
+
+    max-width:980px;
+
+}
+
+
+/* ===========================
+   TITLE
+=========================== */
+
+.title{
+
+    text-align:center;
+
+    font-size:40px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+}
+
+.subtitle{
+
+    margin-top:12px;
+
+    margin-bottom:60px;
+
+    text-align:center;
+
+    color:var(--sub);
+
+    font-size:15px;
+
+}
+
+
+/* ===========================
+   TOP
+=========================== */
+
+.top-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:48px;
+
+}
+
+
+/* ===========================
+   CARD
+=========================== */
+
+.palette-card,
+.pair-card{
+
+    background:var(--card);
+
+    border:1px solid var(--line);
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    transition:.25s;
+
+}
+
+.palette-card:hover,
+.pair-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 28px rgba(0,0,0,.06);
+
+}
+
+
+/* ===========================
+   CARD SIZE
+=========================== */
+
+.palette-card{
+
+    width:260px;
+
+}
+
+.pair-card{
+
+    width:420px;
+
+    margin:auto;
+
+}
+
+
+/* ===========================
+   INPUT
+=========================== */
+
+.name-input{
+
+    width:100%;
+
+    height:48px;
+
+    border:none;
+
+    border-bottom:1px solid var(--line);
+
+    background:none;
+
+    outline:none;
+
+    padding:0 18px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    font-family:inherit;
+
+}
+
+.name-input::placeholder{
+
+    color:#A9A9A9;
+
+}
+
+
+/* ===========================
+   IMAGE
+=========================== */
+
+.image-box{
+
+    height:360px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    background:white;
+
+}
+
+.pair-image{
+
+    height:420px;
+
+}
+
+.preview-image{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:none;
+
+}
+
+.upload-text{
+
+    font-size:72px;
+
+    color:#CBC6BF;
+
+    user-select:none;
+
+}
+
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.footer{
+
+    height:50px;
+
+    border-top:1px solid var(--line);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 16px;
+
+}
+
+.hex-code{
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+
+/* ===========================
+   COLOR BUTTON
+=========================== */
+
+.picker-button{
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    font-size:19px;
+
+    transition:.2s;
+
+}
+
+.picker-button:hover{
+
+    transform:scale(1.15);
+
+}
+
+
+/* ===========================
+   PAIR
+=========================== */
+
+.pair-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:60px;
+
+}
+
+.pair-footer{
+
+    justify-content:center;
+
+    font-weight:700;
+
+}
+
+
+/* ===========================
+   SAVE BUTTON
+=========================== */
+
+.button-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:48px;
+
+}
+
+#saveButton{
+
+    border:none;
+
+    background:#222;
+
+    color:white;
+
+    padding:14px 32px;
+
+    border-radius:999px;
+
+    font-size:15px;
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#saveButton:hover{
+
+    transform:translateY(-2px);
+
+    background:#111;
+
+}
+
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:860px){
+
+    .top-section{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .pair-card{
+
+        width:260px;
+
+    }
+
+    .pair-image{
+
+        height:360px;
+
+    }
+
+    .title{
+
+        font-size:30px;
+
+    }
+
+}
